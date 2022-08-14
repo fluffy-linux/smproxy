@@ -70,7 +70,7 @@ static void SaveCompleteCB ( SmcConn smcConn, SmPointer clientData );
 static void ShutdownCancelledCB ( SmcConn smcConn, SmPointer clientData );
 static void ProcessIceMsgProc ( XtPointer client_data, int *source, XtInputId *id );
 static void NullIceErrorHandler ( IceConn iceConn, Bool swap, 
-			   int offendingMinorOpCode, 
+			   int offendingMinorOpcode,
 			   unsigned long offendingSequence, 
 			   int errorClass, int severity, IcePointer values );
 static void ConnectClientToSM ( WinInfo *winInfo );
