@@ -199,7 +199,8 @@ CheckFullyQuantifiedName(char *name, int *newstring)
      * will have a WM_CLIENT_MACHINE that is not fully quantified.
      * For example, we might get "excon" instead of "excon.x.org".
      * This really stinks.  The best we can do is tag on our own
-     * domain name.
+     * domain name, if we can - if not, the unquantified name is
+     * better than nothing.
      */
 
     if (strchr (name, '.') != NULL)
@@ -226,7 +227,7 @@ CheckFullyQuantifiedName(char *name, int *newstring)
 
 	    if (asprintf (&newptr, "%s.%s", name, firstDot + 1) == -1) {
                 *newstring = 0;
-                return NULL;
+                return (name);
             }
 	    *newstring = 1;
 	    return (newptr);
