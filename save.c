@@ -263,7 +263,7 @@ ReadProxyFileEntry(FILE *proxyFile, ProxyFileEntry **pentry)
 	entry->wm_command = NULL;
     else
     {
-	entry->wm_command = malloc (entry->wm_command_count * sizeof (char *));
+	entry->wm_command = calloc (entry->wm_command_count, sizeof (char *));
 
 	if (!entry->wm_command)
 	    goto give_up;

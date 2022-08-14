@@ -290,7 +290,7 @@ FinishSaveYourself(WinInfo *winInfo, Bool has_WM_SAVEYOURSELF)
     prop1.type = SmLISTofARRAY8;
     prop1.num_vals = winInfo->wm_command_count;
     
-    prop1.vals = malloc (winInfo->wm_command_count * sizeof (SmPropValue));
+    prop1.vals = calloc (winInfo->wm_command_count, sizeof (SmPropValue));
     
     if (!prop1.vals)
     {
@@ -931,7 +931,7 @@ ProxySaveYourselfPhase2CB(SmcConn smcConn, SmPointer clientData)
     prop1.name = SmRestartCommand;
     prop1.type = SmLISTofARRAY8;
 
-    prop1.vals = malloc ((Argc + 4) * sizeof (SmPropValue));
+    prop1.vals = calloc ((Argc + 4), sizeof (SmPropValue));
 
     if (!prop1.vals)
     {
