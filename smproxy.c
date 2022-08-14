@@ -290,8 +290,7 @@ FinishSaveYourself(WinInfo *winInfo, Bool has_WM_SAVEYOURSELF)
     prop1.type = SmLISTofARRAY8;
     prop1.num_vals = winInfo->wm_command_count;
     
-    prop1.vals = (SmPropValue *) malloc (
-	winInfo->wm_command_count * sizeof (SmPropValue));
+    prop1.vals = malloc (winInfo->wm_command_count * sizeof (SmPropValue));
     
     if (!prop1.vals)
     {
@@ -315,7 +314,7 @@ FinishSaveYourself(WinInfo *winInfo, Bool has_WM_SAVEYOURSELF)
     
     SmcSetProperties (winInfo->smc_conn, 2, props);
     
-    free ((char *) prop1.vals);
+    free (prop1.vals);
     
     /*
      * If the client doesn't support WM_SAVE_YOURSELF, we should
@@ -574,7 +573,7 @@ AddNewWindow(Window window)
     if (LookupWindow (window, NULL, NULL))
 	return (NULL);
 
-    newptr = (WinInfo *) malloc (sizeof (WinInfo));
+    newptr = malloc (sizeof (WinInfo));
 
     if (newptr == NULL)
 	return (NULL);
@@ -932,8 +931,7 @@ ProxySaveYourselfPhase2CB(SmcConn smcConn, SmPointer clientData)
     prop1.name = SmRestartCommand;
     prop1.type = SmLISTofARRAY8;
 
-    prop1.vals = (SmPropValue *) malloc (
-	(Argc + 4) * sizeof (SmPropValue));
+    prop1.vals = malloc ((Argc + 4) * sizeof (SmPropValue));
 
     if (!prop1.vals)
     {
@@ -987,7 +985,7 @@ ProxySaveYourselfPhase2CB(SmcConn smcConn, SmPointer clientData)
     props[1] = &prop2;
 
     SmcSetProperties (smcConn, 2, props);
-    free ((char *) prop1.vals);
+    free (prop1.vals);
     free (discardCommand);
 
  finishUp:
