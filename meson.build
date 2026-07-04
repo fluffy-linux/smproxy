@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# Copyright (c) 2025, Oracle and/or its affiliates.
+# Copyright (c) 2025, 2026, Oracle and/or its affiliates.
 #
 # Permission is hereby granted, free of charge, to any person obtaining a
 # copy of this software and associated documentation files (the "Software"),
@@ -54,9 +54,17 @@ if cc.has_argument('-fno-strict-aliasing')
 endif
 
 # Checks for library functions.
-conf.set('HAVE_ASPRINTF', cc.has_function('asprintf') ? '1' : false)
-conf.set('HAVE_MKSTEMP', cc.has_function('mkstemp') ? '1' : false)
-conf.set('HAVE_MKTEMP', cc.has_function('mktemp') ? '1' : false)
+prefix = [
+  '#define ' + system_extensions + ' 1',
+  '#include <stdio.h>',
+  '#include <stdlib.h>',
+]
+conf.set('HAVE_ASPRINTF',
+  cc.has_function('asprintf', prefix: prefix) ? '1' : false)
+conf.set('HAVE_MKSTEMP',
+  cc.has_function('mkstemp', prefix: prefix) ? '1' : false)
+conf.set('HAVE_MKTEMP',
+  cc.has_function('mktemp', prefix: prefix) ? '1' : false)
 
 # Checks for pkg-config packages
 dep_libsm = dependency('sm', required: true)
