@@ -208,7 +208,7 @@ WriteProxyFileEntry(FILE *proxyFile, WinInfo *theWindow)
 	return 0;
     if (!write_counted_string (proxyFile, theWindow->wm_name))
 	return 0;
-    
+
     if (!theWindow->wm_command || theWindow->wm_command_count == 0)
     {
 	if (!write_byte (proxyFile, 0))
@@ -254,7 +254,7 @@ ReadProxyFileEntry(FILE *proxyFile, ProxyFileEntry **pentry)
 	goto give_up;
     if (!read_counted_string (proxyFile, &entry->wm_name))
 	goto give_up;
-    
+
     if (!read_byte (proxyFile, &byte))
 	goto give_up;
     entry->wm_command_count = byte;
@@ -396,7 +396,7 @@ WriteProxyFile(void)
     if ((filename = unique_filename (path, ".prx", &fd)) == NULL)
 	goto bad;
 
-    if (!(proxyFile = fdopen(fd, "wb"))) 
+    if (!(proxyFile = fdopen(fd, "wb")))
 	goto bad;
 
     if (!write_short (proxyFile, SAVEFILE_VERSION))

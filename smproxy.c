@@ -68,15 +68,15 @@ static Bool HasXSMPsupport ( Window window );
 static WinInfo * GetClientLeader ( WinInfo *winptr );
 static char * CheckFullyQuantifiedName ( char *name, int *newstring );
 static void FinishSaveYourself ( WinInfo *winInfo, Bool has_WM_SAVEYOURSELF );
-static void SaveYourselfCB ( SmcConn smcConn, SmPointer clientData, int saveType, 
+static void SaveYourselfCB ( SmcConn smcConn, SmPointer clientData, int saveType,
 			    Bool shutdown, int interactStyle, Bool fast );
 static void DieCB ( SmcConn smcConn, SmPointer clientData );
 static void SaveCompleteCB ( SmcConn smcConn, SmPointer clientData );
 static void ShutdownCancelledCB ( SmcConn smcConn, SmPointer clientData );
 static void ProcessIceMsgProc ( XtPointer client_data, int *source, XtInputId *id );
-static void NullIceErrorHandler ( IceConn iceConn, Bool swap, 
+static void NullIceErrorHandler ( IceConn iceConn, Bool swap,
 			   int offendingMinorOpcode,
-			   unsigned long offendingSequence, 
+			   unsigned long offendingSequence,
 			   int errorClass, int severity, IcePointer values );
 static void ConnectClientToSM ( WinInfo *winInfo );
 static int MyErrorHandler ( Display *display, XErrorEvent *event );
@@ -88,8 +88,8 @@ static void HandleCreate ( XCreateWindowEvent *event );
 static void HandleDestroy ( XDestroyWindowEvent *event );
 static void HandleUpdate ( XPropertyEvent *event );
 static void ProxySaveYourselfPhase2CB ( SmcConn smcConn, SmPointer clientData );
-static void ProxySaveYourselfCB ( SmcConn smcConn, SmPointer clientData, 
-			   int saveType, Bool shutdown, int interactStyle, 
+static void ProxySaveYourselfCB ( SmcConn smcConn, SmPointer clientData,
+			   int saveType, Bool shutdown, int interactStyle,
 			   Bool fast );
 static void ProxyDieCB ( SmcConn smcConn, SmPointer clientData );
 static void ProxySaveCompleteCB ( SmcConn smcConn, SmPointer clientData );
@@ -262,7 +262,7 @@ FinishSaveYourself(WinInfo *winInfo, Bool has_WM_SAVEYOURSELF)
 	prop1.vals = &prop1val;
 	prop1val.value = (SmPointer) winInfo->wm_command[0];
 	prop1val.length = strlen (winInfo->wm_command[0]);
-    
+
 	snprintf (userId, sizeof(userId), "%ld", (long)getuid());
 	prop2.name = SmUserID;
 	prop2.type = SmARRAY8;
@@ -270,7 +270,7 @@ FinishSaveYourself(WinInfo *winInfo, Bool has_WM_SAVEYOURSELF)
 	prop2.vals = &prop2val;
 	prop2val.value = (SmPointer) userId;
 	prop2val.length = strlen (userId);
-    
+
 	fullyQuantifiedName = CheckFullyQuantifiedName (
 	    (char *) winInfo->wm_client_machine.value, &newstring);
 	snprintf (restartService, sizeof(restartService),
@@ -288,7 +288,7 @@ FinishSaveYourself(WinInfo *winInfo, Bool has_WM_SAVEYOURSELF)
 	props[0] = &prop1;
 	props[1] = &prop2;
 	props[2] = &prop3;
-	
+
 	SmcSetProperties (winInfo->smc_conn, 3, props);
 
 	winInfo->got_first_save_yourself = 1;
@@ -297,9 +297,9 @@ FinishSaveYourself(WinInfo *winInfo, Bool has_WM_SAVEYOURSELF)
     prop1.name = SmRestartCommand;
     prop1.type = SmLISTofARRAY8;
     prop1.num_vals = winInfo->wm_command_count;
-    
+
     prop1.vals = calloc (winInfo->wm_command_count, sizeof (SmPropValue));
-    
+
     if (!prop1.vals)
     {
 	SmcSaveYourselfDone (winInfo->smc_conn, False);
@@ -311,19 +311,19 @@ FinishSaveYourself(WinInfo *winInfo, Bool has_WM_SAVEYOURSELF)
 	prop1.vals[i].value = (SmPointer) winInfo->wm_command[i];
 	prop1.vals[i].length = strlen (winInfo->wm_command[i]);
     }
-    
+
     prop2.name = SmCloneCommand;
     prop2.type = SmLISTofARRAY8;
     prop2.num_vals = winInfo->wm_command_count;
     prop2.vals = prop1.vals;
-    
+
     props[0] = &prop1;
     props[1] = &prop2;
-    
+
     SmcSetProperties (winInfo->smc_conn, 2, props);
-    
+
     free (prop1.vals);
-    
+
     /*
      * If the client doesn't support WM_SAVE_YOURSELF, we should
      * return failure for the save, since we really don't know if
@@ -366,8 +366,8 @@ SaveYourselfCB(SmcConn smcConn, SmPointer clientData, int saveType,
 
 	    if (debug)
 	    {
-		printf ("Sent SAVE YOURSELF to 0x%x\n", 
-			(unsigned int)winInfo->window);    
+		printf ("Sent SAVE YOURSELF to 0x%x\n",
+			(unsigned int)winInfo->window);
 		printf ("\n");
 	    }
 	}
@@ -376,7 +376,7 @@ SaveYourselfCB(SmcConn smcConn, SmPointer clientData, int saveType,
 	    if (debug)
 	    {
 		printf ("Failed to send SAVE YOURSELF to 0x%x\n",
-		    (unsigned int)winInfo->window);    
+		    (unsigned int)winInfo->window);
 		printf ("\n");
 	    }
 	}
@@ -521,7 +521,7 @@ ConnectClientToSM(WinInfo *winInfo)
 
     if (debug)
     {
-	printf ("Connected to SM, window = 0x%x\n", 
+	printf ("Connected to SM, window = 0x%x\n",
 		(unsigned int)winInfo->window);
 	printf ("\n");
     }
@@ -623,22 +623,22 @@ RemoveWindow(WinInfo *winptr)
 
 	if (ptr->client_id)
 	    free (ptr->client_id);
-	
+
 	if (ptr->wm_command)
 	    XFreeStringList (ptr->wm_command);
-	
+
 	if (ptr->wm_name)
 	    XFree (ptr->wm_name);
-	
+
 	if (ptr->wm_client_machine.value)
 	    XFree (ptr->wm_client_machine.value);
-	
+
 	if (ptr->class.res_name)
 	    XFree (ptr->class.res_name);
-	
+
 	if (ptr->class.res_class)
 	    XFree (ptr->class.res_class);
-	
+
 	free ((char *) ptr);
     }
 }
@@ -786,7 +786,7 @@ HandleCreate(XCreateWindowEvent *event)
      */
 
     XSelectInput (disp, event->window,
-	SubstructureNotifyMask | PropertyChangeMask);	
+	SubstructureNotifyMask | PropertyChangeMask);
 
 
     /*
@@ -837,7 +837,7 @@ HandleDestroy(XDestroyWindowEvent *event)
 
 	if (debug)
 	{
-	    printf ("Removed window (window = 0x%x)\n", 
+	    printf ("Removed window (window = 0x%x)\n",
 		    (unsigned int)winptr->window);
 	    printf ("\n");
 	}
@@ -913,14 +913,14 @@ ProxySaveYourselfPhase2CB(SmcConn smcConn, SmPointer clientData)
 	prop2.vals = &prop2val;
 	prop2val.value = (SmPointer) userId;
 	prop2val.length = strlen (userId);
-	
+
 	prop3.name = SmRestartStyleHint;
 	prop3.type = SmCARD8;
 	prop3.num_vals = 1;
 	prop3.vals = &prop3val;
 	prop3val.value = (SmPointer) &hint;
 	prop3val.length = 1;
-	
+
 	props[0] = &prop1;
 	props[1] = &prop2;
 	props[2] = &prop3;
